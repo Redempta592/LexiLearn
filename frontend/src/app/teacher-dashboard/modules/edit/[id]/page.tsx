@@ -17,10 +17,6 @@ interface Module {
   gradeLevel: string;
   estimatedTime: number;
   objectives?: string;
-  prerequisites?: string;
-  materials?: string;
-  instructions?: string;
-  assessment?: string;
   content: Array<{
     type: 'text' | 'interactive' | 'quiz';
     data: string;
@@ -71,10 +67,6 @@ interface ModuleFormData {
   gradeLevel: string;
   estimatedTime: number;
   objectives: string;
-  prerequisites: string;
-  materials: string;
-  instructions: string;
-  assessment: string;
   content: Array<{
     type: 'text' | 'interactive' | 'quiz';
     data: string;
@@ -116,10 +108,6 @@ export default function EditModulePage() {
     gradeLevel: '',
     estimatedTime: 0,
     objectives: '',
-    prerequisites: '',
-    materials: '',
-    instructions: '',
-    assessment: '',
     content: [],
     photos: [],
     videos: []
@@ -147,10 +135,6 @@ export default function EditModulePage() {
         gradeLevel: moduleData.gradeLevel,
         estimatedTime: moduleData.estimatedTime,
         objectives: moduleData.objectives || '',
-        prerequisites: moduleData.prerequisites || '',
-        materials: moduleData.materials || '',
-        instructions: moduleData.instructions || '',
-        assessment: moduleData.assessment || '',
         content: moduleData.content || [],
         photos: [],
         videos: []
@@ -270,10 +254,6 @@ export default function EditModulePage() {
       formDataToSend.append('gradeLevel', formData.gradeLevel);
       formDataToSend.append('estimatedTime', String(formData.estimatedTime));
       formDataToSend.append('objectives', formData.objectives);
-      formDataToSend.append('prerequisites', formData.prerequisites);
-      formDataToSend.append('materials', formData.materials);
-      formDataToSend.append('instructions', formData.instructions);
-      formDataToSend.append('assessment', formData.assessment);
       formDataToSend.append('content', JSON.stringify(formData.content));
 
 
@@ -413,13 +393,9 @@ export default function EditModulePage() {
                     >
                       <option value="">Select category</option>
                       <option value="Reading">Reading</option>
-                      <option value="Writing">Writing</option>
-                      <option value="Grammar">Grammar</option>
-                      <option value="Vocabulary">Vocabulary</option>
+                      <option value="Writing">Spelling</option>
                       <option value="Comprehension">Comprehension</option>
-                      <option value="Phonics">Phonics</option>
-                      <option value="Literature">Literature</option>
-                      <option value="Creative Writing">Creative Writing</option>
+                      
                     </select>
                   </div>
 
@@ -518,65 +494,10 @@ export default function EditModulePage() {
                     />
                   </div>
 
-                  <div>
-                    <label htmlFor="prerequisites" className="block text-gray-900 text-sm font-medium mb-2">
-                      Prerequisites
-                    </label>
-                    <textarea
-                      id="prerequisites"
-                      name="prerequisites"
-                      value={formData.prerequisites}
-                      onChange={handleInputChange}
-                      rows={3}
-                      className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-600 text-gray-900"
-                      placeholder="Enter prerequisites"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="materials" className="block text-gray-900 text-sm font-medium mb-2">
-                      Materials Needed
-                    </label>
-                    <textarea
-                      id="materials"
-                      name="materials"
-                      value={formData.materials}
-                      onChange={handleInputChange}
-                      rows={3}
-                      className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-600 text-gray-900"
-                      placeholder="Enter materials needed"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="instructions" className="block text-gray-900 text-sm font-medium mb-2">
-                      Instructions
-                    </label>
-                    <textarea
-                      id="instructions"
-                      name="instructions"
-                      value={formData.instructions}
-                      onChange={handleInputChange}
-                      rows={3}
-                      className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-600 text-gray-900"
-                      placeholder="Enter instructions"
-                    />
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <label htmlFor="assessment" className="block text-gray-900 text-sm font-medium mb-2">
-                      Assessment
-                    </label>
-                    <textarea
-                      id="assessment"
-                      name="assessment"
-                      value={formData.assessment}
-                      onChange={handleInputChange}
-                      rows={3}
-                      className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-600 text-gray-900"
-                      placeholder="Enter assessment criteria"
-                    />
-                  </div>
+                  
+                  
+                
+                
                 </div>
               </div>
 

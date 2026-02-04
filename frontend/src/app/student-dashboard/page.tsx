@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -165,39 +164,7 @@ export default function StudentDashboard() {
   const handleQuizClick = (quizId: string) => {
     router.push(`/student-dashboard/quiz/${quizId}`);
   };
-
-  
-
-  const handleAlphabetClick = () => {
-    setShowAlphabetModal(true);
-  };
-
-  const speakLetter = (letter: string) => {
-    if ('speechSynthesis' in window) {
-      setSpeaking(true);
-      const utterance = new SpeechSynthesisUtterance(letter);
-      utterance.rate = 0.7; // Slower speed for better comprehension
-      utterance.pitch = 1.0; // Normal pitch
-      utterance.volume = 1.0; // Full volume
-      utterance.onend = () => setSpeaking(false);
-      utterance.onerror = () => setSpeaking(false);
-      speechSynthesis.speak(utterance);
-    }
-  };
-
-  const speakAlphabet = () => {
-    if ('speechSynthesis' in window) {
-      setSpeaking(true);
-      const alphabet = 'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z';
-      const utterance = new SpeechSynthesisUtterance(alphabet);
-      utterance.rate = 0.6; // Even slower for full alphabet
-      utterance.pitch = 1.0; // Normal pitch
-      utterance.volume = 1.0; // Full volume
-      utterance.onend = () => setSpeaking(false);
-      utterance.onerror = () => setSpeaking(false);
-      speechSynthesis.speak(utterance);
-    }
-  };
+ 
 
   const handleLogout = async () => {
     try {
@@ -341,15 +308,15 @@ export default function StudentDashboard() {
       }))
       .sort((a, b) => a.recentAvg - b.recentAvg);
 
-    // 1) Recommend retaking quizzes with low scores (< 70)
+    // 1) Recommend retaking quizzes with low scores (< 50)
     const lowScoreAttempts = progressWithQuizMeta
-      .filter(({ progress }) => (progress.score || 0) < 70)
+      .filter(({ progress }) => (progress.score || 0) < 50)
       .slice(0, 2);
     lowScoreAttempts.forEach(({ quiz }) => {
       recommendations.push({
         id: `quiz-${quiz._id}`,
         title: `Retake: ${quiz.title}`,
-        description: `Improve your score in ${quiz.category.toLowerCase()}. Your last score was below 70%.`,
+        description: `Improve your score in ${quiz.category.toLowerCase()}. Your last score was below 50%.`,
         type: 'quiz',
         category: quiz.category,
         difficulty: quiz.difficulty,
@@ -434,100 +401,6 @@ export default function StudentDashboard() {
   const generateExternalResources = (userId: string) => {
     const today = new Date().toDateString();
     const seed = userId + today;
-    
-    // Simple hash function for consistent daily resources
-    let hash = 0;
-    for (let i = 0; i < seed.length; i++) {
-      const char = seed.charCodeAt(i);
-      hash = ((hash << 5) - hash) + char;
-      hash = hash & hash;
-    }
-    
-    const resources: ExternalResource[] = [
-      {
-        id: '1',
-        title: 'Reading Rockets: Phonics and Decoding',
-        description: 'Learn phonics strategies to improve reading fluency and decoding skills.',
-        url: 'https://www.readingrockets.org/teaching/reading-basics/phonics',
-        coverImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop',
-        category: 'Phonics',
-        difficulty: 'Beginner',
-        estimatedTime: 15,
-        source: 'Reading Rockets',
-        tags: ['phonics', 'decoding', 'reading']
-      },
-      {
-        id: '2',
-        title: 'Khan Academy: Reading Comprehension',
-        description: 'Interactive lessons on reading comprehension strategies and techniques.',
-        url: 'https://www.khanacademy.org/ela/cc-2nd-reading-vocab',
-        coverImage: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop',
-        category: 'Comprehension',
-        difficulty: 'Intermediate',
-        estimatedTime: 20,
-        source: 'Khan Academy',
-        tags: ['comprehension', 'reading', 'strategies']
-      },
-      {
-        id: '3',
-        title: 'Dyslexia Help: Visual Learning Techniques',
-        description: 'Discover visual learning strategies specifically designed for dyslexic learners.',
-        url: 'https://dyslexiahelp.umich.edu/tools/visual-learning',
-        coverImage: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop',
-        category: 'Learning Strategies',
-        difficulty: 'Beginner',
-        estimatedTime: 10,
-        source: 'Dyslexia Help',
-        tags: ['visual learning', 'dyslexia', 'strategies']
-      },
-      {
-        id: '4',
-        title: 'BBC Bitesize: Grammar and Writing',
-        description: 'Fun, interactive grammar lessons with games and quizzes.',
-        url: 'https://www.bbc.co.uk/bitesize/subjects/zv48q6f',
-        coverImage: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&h=300&fit=crop',
-        category: 'Grammar',
-        difficulty: 'Intermediate',
-        estimatedTime: 25,
-        source: 'BBC Bitesize',
-        tags: ['grammar', 'writing', 'interactive']
-      },
-      {
-        id: '5',
-        title: 'Storybird: Creative Writing Prompts',
-        description: 'Inspire creativity with beautiful writing prompts and story starters.',
-        url: 'https://storybird.com/',
-        coverImage: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop',
-        category: 'Creative Writing',
-        difficulty: 'Beginner',
-        estimatedTime: 30,
-        source: 'Storybird',
-        tags: ['creative writing', 'storytelling', 'prompts']
-      },
-      {
-        id: '6',
-        title: 'Vocabulary.com: Word Learning Games',
-        description: 'Expand your vocabulary through fun, adaptive word games.',
-        url: 'https://www.vocabulary.com/',
-        coverImage: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop',
-        category: 'Vocabulary',
-        difficulty: 'Beginner',
-        estimatedTime: 15,
-        source: 'Vocabulary.com',
-        tags: ['vocabulary', 'games', 'word learning']
-      }
-    ];
-    
-    // Select 3 random resources based on the hash
-    const selectedResources: ExternalResource[] = [];
-    const shuffled = [...resources].sort(() => 0.5 - Math.random());
-    
-    for (let i = 0; i < 3; i++) {
-      const index = Math.abs(hash + i) % shuffled.length;
-      selectedResources.push(shuffled[index]);
-    }
-    
-    return selectedResources;
   };
 
   if (loading) {
@@ -669,73 +542,65 @@ export default function StudentDashboard() {
                   </div>
                 </div>
               </div>
-
-              {/* Performance-Based Recommendations */}
-              <div className="mb-8">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-gradient-to-br from-[#4798ea] to-[#3a7bc8] rounded-lg flex items-center justify-center">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h2 className="text-[#111418] text-xl font-bold">Smart Recommendations</h2>
-                    <p className="text-[#637588] text-sm">Based on your performance and learning patterns</p>
-                  </div>
-                </div>
                 
-                {recommendations.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {recommendations.map((rec) => (
-                      <div 
-                        key={rec.id}
-                        className="bg-white border border-[#dde0e4] rounded-xl p-5 hover:shadow-lg transition-all duration-200 cursor-pointer group"
-                        onClick={() => {
-                          if (rec.type === 'module' && rec.id.includes('-')) {
-                            const moduleId = rec.id.split('-').pop() as string;
-                            handleModuleClick(moduleId);
-                          } else if (rec.type === 'quiz' && rec.id.includes('-')) {
-                            const quizId = rec.id.split('-').pop() as string;
-                            handleQuizClick(quizId);
-                          }
-                        }}
-                      >
-                        <div className="flex items-start gap-3 mb-3">
-                          <div className="text-2xl group-hover:scale-110 transition-transform">{rec.icon}</div>
-                          <div className="flex-1">
-                            <h3 className="text-[#111418] font-semibold text-sm mb-1">{rec.title}</h3>
-                            <p className="text-[#637588] text-xs mb-2">{rec.description}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${rec.color}`}>
-                            {rec.category}
-                          </span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[#637588] text-xs">
-                              {rec.estimatedTime} min
-                            </span>
-                            <span className="text-[#637588] text-xs">
-                              {rec.difficulty}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="bg-white border border-[#dde0e4] rounded-xl p-8 text-center">
-                    <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-8 h-8 text-[#4798ea]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    </div>
-                    <h3 className="text-[#111418] text-lg font-semibold mb-2">No recommendations yet</h3>
-                    <p className="text-[#637588] text-sm">Complete some quizzes to get personalized recommendations!</p>
-                  </div>
-                )}
-              </div>
+                {/* Recommended Modules Section */}
+<div className="mb-8">
+  <div className="flex items-center gap-3 mb-4">
+    <div className="w-8 h-8 bg-gradient-to-br from-[#4798ea] to-[#3a7bc8] rounded-lg flex items-center justify-center">
+      <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    </div>
+    <div>
+      <h2 className="text-[#111418] text-xl font-bold">Smart Recommendations</h2>
+      <p className="text-[#637588] text-sm">Based on your quiz performance try the above modules.</p>
+    </div>
+  </div>
 
+  {progress.length > 0 ? (
+    modules.length > 0 ? (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {modules.map((module) => (
+          <div
+            key={module._id}
+            className="bg-white border border-[#dde0e4] rounded-xl p-5 hover:shadow-lg transition-all duration-200 cursor-pointer group"
+            onClick={() => handleModuleClick(module._id)}
+          >
+            <div className="flex items-start gap-3 mb-3">
+              {/* Replace this icon with one that fits module.category if you want */}
+              <div className="text-2xl group-hover:scale-110 transition-transform">📚</div>
+              <div className="flex-1">
+                <h3 className="text-[#111418] font-semibold text-sm mb-1">{module.title}</h3>
+                <p className="text-[#637588] text-xs mb-2">{module.description}</p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                {module.category}
+              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[#637588] text-xs">{module.estimatedDuration} min</span>
+                <span className="text-[#637588] text-xs">{module.difficulty}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <NoRecommendationsMessage />
+    )
+  ) : (
+    <div className="bg-white border border-[#dde0e4] rounded-xl p-8 text-center">
+      <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg className="w-8 h-8 text-[#4798ea]" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <h3 className="text-[#111418] text-lg font-semibold mb-2">No recommendations yet</h3>
+      <p className="text-[#637588] text-sm">Complete some modules to get personalized recommendations!</p>
+    </div>
+  )}
+</div>
               {/* External Learning Resources removed per requirement */}
 
               {/* Assigned Modules */}
@@ -755,7 +620,10 @@ export default function StudentDashboard() {
                       const moduleProgress = getProgressForModule(module._id);
                       const moduleImage = getModuleImage(module);
                       const status = getModuleStatus(module._id);
-                      
+function getRecommendedModules(modules: Module[]) {
+  return modules;  // just return what backend sends
+}
+
                       return (
                         <div 
                           key={module._id}
@@ -831,79 +699,6 @@ export default function StudentDashboard() {
         </div>
         <Footer />
       </div>
-
-      {/* Alphabet Modal */}
-      {showAlphabetModal && (
-        <div className="fixed inset-0 bg-gray-900 bg-opacity-30 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-[#111418]">Alphabet Practice</h2>
-              <button
-                onClick={() => setShowAlphabetModal(false)}
-                className="text-[#637588] hover:text-[#111418] transition-colors"
-                aria-label="Close alphabet modal"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Full Alphabet Button */}
-            <div className="mb-6">
-              <button
-                onClick={speakAlphabet}
-                disabled={speaking}
-                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg hover:from-indigo-600 hover:to-purple-700 transition-all duration-200 disabled:opacity-50"
-              >
-                {speaking ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                ) : (
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                  </svg>
-                )}
-                <span className="font-semibold">Listen to Full Alphabet</span>
-              </button>
-            </div>
-
-            {/* Alphabet Grid */}
-            <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
-              {Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').map((letter) => (
-                <button
-                  key={letter}
-                  onClick={() => speakLetter(letter)}
-                  disabled={speaking}
-                  className="flex flex-col items-center justify-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl hover:from-blue-100 hover:to-indigo-100 transition-all duration-200 disabled:opacity-50 group"
-                >
-                  <div className="text-3xl font-bold text-[#111418] mb-2 group-hover:scale-110 transition-transform">
-                    {letter}
-                  </div>
-                  <div className="text-xs text-[#637588] font-medium">
-                    {letter.toLowerCase()}
-                  </div>
-                  <div className="mt-2">
-                    <svg className="w-4 h-4 text-[#637588] group-hover:text-[#111418]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                    </svg>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* Instructions */}
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-              <h3 className="font-semibold text-[#111418] mb-2">How to use:</h3>
-              <ul className="text-sm text-[#637588] space-y-1">
-                <li>• Click any letter to hear its pronunciation</li>
-                <li>• Click "Listen to Full Alphabet" to hear all letters</li>
-                <li>• Practice saying each letter after hearing it</li>
-                <li>• Great for building phonics and pronunciation skills!</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

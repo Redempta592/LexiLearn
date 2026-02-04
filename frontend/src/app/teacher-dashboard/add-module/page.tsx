@@ -15,10 +15,6 @@ interface ModuleFormData {
   estimatedTime: number;
   category: string;
   objectives: string;
-  prerequisites: string;
-  materials: string;
-  instructions: string;
-  assessment: string;
   content: Array<{
     type: 'text' | 'interactive' | 'quiz';
     data: string;
@@ -55,10 +51,6 @@ export default function AddModulePage() {
     estimatedTime: 30,
     category: '',
     objectives: '',
-    prerequisites: '',
-    materials: '',
-    instructions: '',
-    assessment: '',
     content: [],
     photos: [],
     videos: []
@@ -204,13 +196,8 @@ export default function AddModulePage() {
                         >
                         <option value="">Select category</option>
                         <option value="Reading">Reading</option>
-                        <option value="Writing">Writing</option>
-                        <option value="Grammar">Grammar</option>
-                        <option value="Vocabulary">Vocabulary</option>
                         <option value="Comprehension">Comprehension</option>
-                        <option value="Phonics">Phonics</option>
-                        <option value="Literature">Literature</option>
-                        <option value="Creative Writing">Creative Writing</option>
+                        <option value="Spelling">Spelling</option>
                       </select>
                     </div>
 
@@ -299,58 +286,6 @@ export default function AddModulePage() {
                     rows={4}
                     className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-600 text-gray-900"
                   />
-                </div>
-
-                {/* Prerequisites */}
-                <div className="bg-white rounded-xl border border-[#dce0e5] p-6">
-                  <h2 className="text-gray-900 text-xl font-semibold mb-4">Prerequisites</h2>
-                  <textarea
-                    name="prerequisites"
-                    value={formData.prerequisites}
-                    onChange={handleInputChange}
-                    placeholder="What knowledge or skills should students have before starting this module?"
-                    rows={3}
-                    className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-600 text-gray-900"
-                  />
-                </div>
-
-                {/* Materials & Resources */}
-                <div className="bg-white rounded-xl border border-[#dce0e5] p-6">
-                  <h2 className="text-gray-900 text-xl font-semibold mb-4">Materials & Resources</h2>
-                  <textarea
-                    name="materials"
-                    value={formData.materials}
-                    onChange={handleInputChange}
-                    placeholder="List any materials, books, or resources needed for this module..."
-                    rows={3}
-                    className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-500 text-gray-900"
-                  />
-                </div>
-
-                {/* Instructions */}
-                <div className="bg-white rounded-xl border border-[#dce0e5] p-6">
-                  <h2 className="text-gray-900 text-xl font-semibold mb-4">Instructions</h2>
-                                     <textarea
-                     name="instructions"
-                     value={formData.instructions}
-                     onChange={handleInputChange}
-                                           placeholder="Provide step-by-step instructions for completing this module..."
-                      rows={6}
-                      className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-500 text-gray-900"
-                   />
-                </div>
-
-                {/* Assessment */}
-                <div className="bg-white rounded-xl border border-[#dce0e5] p-6">
-                  <h2 className="text-gray-900 text-xl font-semibold mb-4">Assessment</h2>
-                                     <textarea
-                     name="assessment"
-                     value={formData.assessment}
-                     onChange={handleInputChange}
-                                           placeholder="How will you assess student understanding? Describe the assessment method..."
-                      rows={4}
-                      className="w-full px-3 py-2 border border-[#dce0e5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4798ea] focus:border-transparent placeholder:text-gray-500 text-gray-900"
-                   />
                 </div>
 
                 {/* Content Editor */}

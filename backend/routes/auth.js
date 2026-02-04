@@ -57,7 +57,7 @@ router.post('/register', [
   body('teacherId').optional().isMongoId().withMessage('Invalid teacher ID'),
   body('school').optional().trim().isLength({ max: 200 }).withMessage('School name cannot exceed 200 characters'),
   body('gradeLevel').optional().isIn(['1', '2', '3']).withMessage('Invalid grade level'),
-  body('subject').optional().isIn(['Reading', 'Writing', 'Language Arts', 'English', 'Special Education', 'Other']).withMessage('Invalid subject')
+  
 ], async (req, res) => {
   try {
     // Check for validation errors
@@ -66,7 +66,7 @@ router.post('/register', [
       return res.status(400).json({ errors: errors.array() });
     }
 
-    const { name, email, password, role, grade, teacherId, school, gradeLevel, subject } = req.body;
+    const { name, email, password, role, grade, teacherId, school, gradeLevel } = req.body;
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });
@@ -93,9 +93,6 @@ router.post('/register', [
       if (!gradeLevel) {
         return res.status(400).json({ error: 'Grade level is required for teachers' });
       }
-      if (!subject) {
-        return res.status(400).json({ error: 'Subject is required for teachers' });
-      }
     }
 
     // Create user
@@ -112,7 +109,6 @@ router.post('/register', [
       userData.teacherId = teacherId;
     } else if (role === 'teacher') {
       userData.gradeLevel = gradeLevel;
-      userData.subject = subject;
       if (school) userData.school = school;
     }
 

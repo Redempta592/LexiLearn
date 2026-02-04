@@ -24,7 +24,7 @@ const NavigationBar: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <h1 className="text-[#111418] text-lg font-bold leading-tight">LexiLearn</h1>
-              <p className="text-[#637588] text-xs font-medium">Reading & Learning</p>
+              <p className="text-[#637588] text-xs font-medium">Learning</p>
             </div>
           </div>
           

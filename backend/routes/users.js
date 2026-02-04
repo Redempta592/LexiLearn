@@ -27,9 +27,7 @@ router.put('/profile', [
   protect,
   body('name').optional().trim().isLength({ min: 2, max: 50 }).withMessage('Name must be between 2 and 50 characters'),
   body('email').optional().isEmail().withMessage('Please enter a valid email'),
-  body('school').optional().trim().isLength({ min: 2, max: 200 }).withMessage('School name must be between 2 and 200 characters'),
   body('gradeLevel').optional().isIn(['1', '2', '3']).withMessage('Grade level must be 1, 2, or 3'),
-  body('subject').optional().trim().isLength({ min: 1, max: 100 }).withMessage('Subject must be between 1 and 100 characters'),
   body('settings.theme').optional().isIn(['light', 'dark', 'auto']).withMessage('Theme must be light, dark, or auto'),
   body('settings.notifications').optional().isBoolean().withMessage('Notifications must be boolean'),
   body('settings.accessibility.fontSize').optional().isIn(['small', 'medium', 'large']).withMessage('Font size must be small, medium, or large'),
@@ -45,14 +43,12 @@ router.put('/profile', [
       return res.status(400).json({ errors: errors.array() });
     }
 
-    const { name, email, school, gradeLevel, subject, settings } = req.body;
+    const { name, email, gradeLevel, settings } = req.body;
     const updateData = {};
 
     if (name) updateData.name = name;
     if (email) updateData.email = email;
-    if (school) updateData.school = school;
     if (gradeLevel) updateData.gradeLevel = gradeLevel;
-    if (subject) updateData.subject = subject;
     
     console.log('Update data:', updateData);
     

@@ -15,7 +15,7 @@ const moduleSchema = new mongoose.Schema({
   category: {
     type: String,
     required: [true, 'Module category is required'],
-    enum: ['Reading', 'Writing', 'Grammar', 'Vocabulary', 'Comprehension', 'Phonics', 'Literature', 'Creative Writing']
+    enum: ['Reading', 'Spelling', 'Comprehension']
   },
   difficulty: {
     type: String,
@@ -27,30 +27,15 @@ const moduleSchema = new mongoose.Schema({
     required: [true, 'Grade level is required'],
     enum: ['1', '2', '3']
   },
-  estimatedTime: {
-    type: Number,
-    required: [true, 'Estimated time is required'],
-    min: [1, 'Estimated time must be at least 1 minute']
+  // Unified estimatedDuration (removed estimatedTime)
+  estimatedDuration: {
+    type: Number, // in minutes
+    required: [true, 'Estimated duration is required'],
+    min: [1, 'Estimated duration must be at least 1 minute']
   },
   objectives: {
     type: String,
     maxlength: [1000, 'Objectives cannot be more than 1000 characters']
-  },
-  prerequisites: {
-    type: String,
-    maxlength: [500, 'Prerequisites cannot be more than 500 characters']
-  },
-  materials: {
-    type: String,
-    maxlength: [500, 'Materials cannot be more than 500 characters']
-  },
-  instructions: {
-    type: String,
-    maxlength: [2000, 'Instructions cannot be more than 2000 characters']
-  },
-  assessment: {
-    type: String,
-    maxlength: [1000, 'Assessment cannot be more than 1000 characters']
   },
   photos: [{
     filename: String,
@@ -109,10 +94,6 @@ const moduleSchema = new mongoose.Schema({
       default: 10
     }
   }],
-  estimatedDuration: {
-    type: Number, // in minutes
-    required: [true, 'Estimated duration is required']
-  },
   learningObjectives: [{
     type: String,
     maxlength: [200, 'Learning objective cannot be more than 200 characters']
@@ -166,7 +147,9 @@ const moduleSchema = new mongoose.Schema({
     max: 100
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: { virtuals: true },
+  toObject: { virtuals: true }
 });
 
 // Indexes for better query performance
@@ -180,13 +163,24 @@ moduleSchema.virtual('totalExercises').get(function() {
   return this.exercises ? this.exercises.length : 0;
 });
 
-// Instance method to calculate completion rate
-moduleSchema.methods.calculateCompletionRate = function() {
-  // This would be calculated based on user progress
-  return this.completionRate;
+// Instance method to calculate completion rate dynamically (example)
+moduleSchema.methods.calculateCompletionRate = async function(progressModel) {
+  // `progressModel` should be a Mongoose model for user progress with moduleId references
+  // Calculate dynamically by counting completed progress for this module
+
+  if (!progressModel) {
+    // fallback to stored value
+    return this.completionRate;
+  }
+
+  const totalUsers = await progressModel.countDocuments({ moduleId: this._id });
+  if (totalUsers === 0) return 0;
+
+  const completedUsers = await progressModel.countDocuments({ moduleId: this._id, status: 'completed' });
+  return Math.round((completedUsers / totalUsers) * 100);
 };
 
-// Static method to find modules by category and grade
+// Static method to find modules by category and grade, populating creator's name
 moduleSchema.statics.findByCategoryAndGrade = function(category, gradeLevel) {
   return this.find({
     category,
@@ -208,4 +202,11 @@ moduleSchema.statics.findForStudent = function(studentId, gradeLevel) {
   }).populate('createdBy', 'name');
 };
 
-module.exports = mongoose.model('Module', moduleSchema); 
+// Optional: static method to populate assignedTo users with selected fields (for teacher views)
+moduleSchema.statics.findWithAssignedStudents = function(filters = {}) {
+  return this.find(filters)
+    .populate('assignedTo', 'name gradeLevel')
+    .populate('createdBy', 'name');
+};
+
+module.exports = mongoose.model('Module', moduleSchema);

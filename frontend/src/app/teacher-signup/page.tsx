@@ -13,9 +13,7 @@ export default function TeacherSignup() {
     email: '',
     password: '',
     confirmPassword: '',
-    school: '',
     gradeLevel: '',
-    subject: ''
   });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -59,21 +57,20 @@ export default function TeacherSignup() {
         email: formData.email,
         password: formData.password,
         role: 'teacher',
-        school: formData.school,
         gradeLevel: formData.gradeLevel,
-        subject: formData.subject
       });
       
       // Store token and user data
       tokenUtils.setToken(response.token);
       localStorage.setItem('user', JSON.stringify(response.user));
       
-      setSuccess('Account created successfully! Redirecting to dashboard...');
-      
-      // Redirect to teacher dashboard
+      setSuccess('Account created successfully! Redirecting to login...');
+
       setTimeout(() => {
-        router.push('/teacher-dashboard');
-      }, 2000);
+  router.push('/teacher-login');
+}, 2000);
+      
+      
       
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Registration failed. Please try again.';
@@ -178,19 +175,7 @@ export default function TeacherSignup() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-gray-900 text-sm font-medium mb-2">
-                      School/Institution
-                    </label>
-                    <input
-                      type="text"
-                      name="school"
-                      placeholder="School name"
-                      value={formData.school}
-                      onChange={handleInputChange}
-                      className="w-full h-12 px-4 rounded-xl border border-[#dde0e4] bg-white focus:border-[#4798ea] focus:outline-none focus:ring-2 focus:ring-[#4798ea]/20 transition-all duration-200 placeholder:text-[#637588] text-[#111418]"
-                    />
-                  </div>
+                 
 
                   <div>
                     <label className="block text-gray-900 text-sm font-medium mb-2">
@@ -212,23 +197,8 @@ export default function TeacherSignup() {
 
                   <div>
                     <label className="block text-gray-900 text-sm font-medium mb-2">
-                      Subject
                     </label>
-                    <select
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleInputChange}
-                      className="w-full h-12 px-4 rounded-xl border border-[#dde0e4] bg-white focus:border-[#4798ea] focus:outline-none focus:ring-2 focus:ring-[#4798ea]/20 transition-all duration-200 text-[#111418]"
-                      aria-label="Select subject"
-                    >
-                      <option value="">Select subject</option>
-                      <option value="Reading">Reading</option>
-                      <option value="Writing">Writing</option>
-                      <option value="Language Arts">Language Arts</option>
-                      <option value="English">English</option>
-                      <option value="Special Education">Special Education</option>
-                      <option value="Other">Other</option>
-                    </select>
+                    
                   </div>
                 </div>
 

@@ -9,7 +9,6 @@ import { userAPI } from '../../../services/api';
 const AddStudentPage: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
     grade: '',
     secretCode: ''
   });
@@ -53,7 +52,6 @@ const AddStudentPage: React.FC = () => {
     try {
       const response = await userAPI.addStudent({
         name: formData.name,
-        email: formData.email || undefined,
         grade: formData.grade,
         role: 'student'
       });
@@ -121,20 +119,6 @@ const AddStudentPage: React.FC = () => {
                       onChange={handleInputChange}
                       className="w-full h-12 px-4 rounded-xl border border-[#dde0e4] bg-white focus:border-[#4798ea] focus:outline-none focus:ring-2 focus:ring-[#4798ea]/20 transition-all duration-200 placeholder:text-gray-500 text-[#111418]"
                       required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[#111418] text-sm font-medium mb-2">
-                      Email Address (Optional)
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Enter student's email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="w-full h-12 px-4 rounded-xl border border-[#dde0e4] bg-white focus:border-[#4798ea] focus:outline-none focus:ring-2 focus:ring-[#4798ea]/20 transition-all duration-200 placeholder:text-gray-500 text-[#111418]"
                     />
                   </div>
 

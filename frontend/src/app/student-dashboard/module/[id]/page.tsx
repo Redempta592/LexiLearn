@@ -496,7 +496,7 @@ export default function ModuleDetailPage() {
                 ))}
                 {module.content.length > 3 && (
                   <div className="text-center text-[#637588] text-sm">
-                    +{module.content.length - 3} more content items
+                    +{module.content.length - 3} more questions
                   </div>
                 )}
               </div>

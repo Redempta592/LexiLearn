@@ -10,11 +10,15 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: [true, 'Email is required'],
-    unique: true,
+    required: false,         // optional for students
     lowercase: true,
     trim: true,
-    match: [/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/, 'Please enter a valid email']
+    sparse: true,            // allows multiple null values
+    unique: true,
+    match: [
+      /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+      'Please enter a valid email'
+    ]
   },
   password: {
     type: String,
@@ -34,7 +38,7 @@ const userSchema = new mongoose.Schema({
   secretCode: {
     type: String,
     unique: true,
-    sparse: true
+    sparse: true             // allows multiple null values (if needed)
   },
   teacherId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -52,12 +56,7 @@ const userSchema = new mongoose.Schema({
     enum: ['1', '2', '3'],
     required: function() { return this.role === 'teacher'; }
   },
-  subject: {
-    type: String,
-    trim: true,
-    maxlength: [100, 'Subject cannot be more than 100 characters'],
-    required: function() { return this.role === 'teacher'; }
-  },
+  
   avatar: {
     type: String,
     default: null
@@ -135,10 +134,6 @@ userSchema.pre('save', function(next) {
 
 // Instance method to compare password
 userSchema.methods.comparePassword = async function(candidatePassword) {
-  // If this user has no password set (e.g., student accounts using secret codes), fail gracefully
-  if (!this.password || typeof this.password !== 'string') {
-    return false;
-  }
   return await bcrypt.compare(candidatePassword, this.password);
 };
 

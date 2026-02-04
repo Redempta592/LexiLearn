@@ -1,14 +1,19 @@
 const mongoose = require('mongoose');
 
 const quizSubmissionSchema = new mongoose.Schema({
-  assignment: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Assignment',
-    required: true
-  },
+  module: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: 'Module',
+  required: true
+},
+
   student: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
+    required: true
+  },
+  category: {  
+    type: String,
     required: true
   },
   answers: [{
@@ -67,7 +72,7 @@ quizSubmissionSchema.statics.getBestSubmission = function(assignmentId, studentI
 // Static method to get all submissions for an assignment
 quizSubmissionSchema.statics.getAssignmentSubmissions = function(assignmentId) {
   return this.find({ assignment: assignmentId })
-    .populate('student', 'name email grade')
+    .populate('student', 'name grade')
     .sort({ completedAt: -1 });
 };
 

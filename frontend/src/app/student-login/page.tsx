@@ -166,11 +166,6 @@ export default function StudentLoginPage() {
                 <p className="text-[#637588] text-xs mt-2">
                   Your secret code is 9 characters long (e.g., ABC123XYZ)
                 </p>
-                {selectedStudent && (
-                  <p className="text-[#4798ea] text-xs mt-1">
-                    Expected code for {selectedStudent.name}: {selectedStudent.secretCode}
-                  </p>
-                )}
               </div>
               
               <button 

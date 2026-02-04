@@ -14,10 +14,6 @@ interface Module {
   gradeLevel: string;
   estimatedTime: number;
   objectives?: string;
-  prerequisites?: string;
-  materials?: string;
-  instructions?: string;
-  assessment?: string;
   photos: Array<{
     filename: string;
     originalName: string;
@@ -82,20 +78,10 @@ export default function ModulesPage() {
     switch (category) {
       case 'Reading':
         return 'bg-blue-100 text-blue-800';
-      case 'Writing':
-        return 'bg-purple-100 text-purple-800';
-      case 'Grammar':
-        return 'bg-indigo-100 text-indigo-800';
-      case 'Vocabulary':
-        return 'bg-pink-100 text-pink-800';
       case 'Comprehension':
         return 'bg-teal-100 text-teal-800';
-      case 'Phonics':
+      case 'Spelling':
         return 'bg-orange-100 text-orange-800';
-      case 'Literature':
-        return 'bg-emerald-100 text-emerald-800';
-      case 'Creative Writing':
-        return 'bg-rose-100 text-rose-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }

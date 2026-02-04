@@ -15,7 +15,7 @@ const quizSchema = new mongoose.Schema({
   category: {
     type: String,
     required: [true, 'Quiz category is required'],
-    enum: ['reading', 'spelling', 'comprehension', 'writing', 'vocabulary']
+    enum: ['reading', 'spelling', 'comprehension']
   },
   difficulty: {
     type: String,
